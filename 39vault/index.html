@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KétKhóa — Quản lý Mật khẩu, SSH, API &amp; 2FA Cục bộ</title>
+    <title>39Vault — Quản lý Mật khẩu, SSH, API &amp; 2FA Cục bộ</title>
     <meta
       name="description"
       content="Ứng dụng quản lý mật khẩu, SSH keys, API keys, Passkey và mã 2FA Authenticator mã hóa AES-256-GCM cục bộ, không gửi dữ liệu lên máy chủ, kèm mã nguồn đóng gói .exe cho PC."
     />
-    <meta property="og:title" content="KétKhóa — Quản lý Mật khẩu &amp; 2FA Cục bộ" />
+    <meta property="og:title" content="39Vault — Quản lý Mật khẩu &amp; 2FA Cục bộ" />
     <meta
       property="og:description"
       content="Quản lý mật khẩu, SSH keys, API keys, Passkey và Authenticator 2FA với mã hóa AES-256-GCM cục bộ an toàn."
@@ -21,9 +21,132 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glow {
+        box-shadow: 0 0 40px rgba(45, 212, 191, 0.15);
+      }
+    </style>
   </head>
-  <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0E1116] dark:text-slate-100 antialiased selection:bg-teal-600/20 selection:text-teal-900 dark:selection:bg-teal-400/25 dark:selection:text-teal-100">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0E1116] dark:text-slate-100 antialiased selection:bg-teal-600/20 selection:text-teal-900 dark:selection:bg-teal-400/25 dark:selection:text-teal-100 transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-6 py-12">
+      <!-- Header -->
+      <header class="flex justify-between items-center mb-16">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-500/50 flex items-center justify-center text-teal-600 dark:text-teal-400 font-bold text-lg">
+            🔐
+          </div>
+          <span class="font-bold text-xl tracking-tight">39Vault</span>
+        </div>
+        <button
+          onclick="document.documentElement.classList.toggle('dark')"
+          class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          Chuyển Dark/Light
+        </button>
+      </header>
+
+      <!-- Hero -->
+      <section class="text-center mb-20">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-600 dark:text-teal-400 text-xs font-mono mb-5">
+          AES-256-GCM · Cục bộ · Không máy chủ
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-5 leading-tight">
+          Quản lý Mật khẩu, SSH, API &amp; 2FA<br />
+          <span class="text-teal-500 dark:text-teal-400">An toàn tuyệt đối trên máy bạn</span>
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg mb-8">
+          39Vault lưu trữ mọi bí mật của bạn dưới dạng mã hóa AES-256-GCM ngay trên thiết bị.
+          Không gửi dữ liệu lên máy chủ, không theo dõi, kèm bản đóng gói <span class="font-mono text-sm">.exe</span> cho PC.
+        </p>
+        <div class="flex justify-center gap-4">
+          <a href="#download" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold shadow-lg shadow-teal-600/20 transition">
+            Tải bản .exe
+          </a>
+          <a href="#features" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Xem tính năng
+          </a>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="grid md:grid-cols-3 gap-6 mb-20">
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">🔑</div>
+          <h3 class="font-bold text-lg mb-2">Kho bí mật tập trung</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Lưu mật khẩu, SSH keys, API keys, Passkey và mã 2FA trong một nơi duy nhất, mã hóa đầu cuối.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">🛡️</div>
+          <h3 class="font-bold text-lg mb-2">Mã hóa AES-256-GCM</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Dữ liệu được mã hóa bằng thuật toán chuẩn quân sự, khóa được dẫn xuất từ master password của bạn.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">📱</div>
+          <h3 class="font-bold text-lg mb-2">2FA Authenticator</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Tạo mã TOTP/HOTP ngay trong ứng dụng, không cần ứng dụng bên thứ ba.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">🚫</div>
+          <h3 class="font-bold text-lg mb-2">Không máy chủ</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            100% xử lý cục bộ. Không có server nào nhận dữ liệu của bạn, không telemetry.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">🖥️</div>
+          <h3 class="font-bold text-lg mb-2">Bản .exe cho PC</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Đóng gói sẵn cho Windows, chạy offline không cần cài đặt môi trường.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl mb-3">⚡</div>
+          <h3 class="font-bold text-lg mb-2">Giao diện mượt mà</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Thiết kế tối giản với Tailwind CSS, hỗ trợ Dark/Light mode.
+          </p>
+        </div>
+      </section>
+
+      <!-- Download / Code -->
+      <section id="download" class="rounded-2xl bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800 p-8 mb-16">
+        <h2 class="text-2xl font-bold mb-4">Cài đặt &amp; Sử dụng</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-6">
+          Tải file <span class="font-mono text-teal-500">.exe</span> về máy, mở lên và tạo master password. Dữ liệu sẽ được lưu tại máy của bạn.
+        </p>
+        <div class="font-mono text-sm bg-slate-900 text-teal-300 p-4 rounded-xl overflow-x-auto">
+          <div># 1. Tải bản phát hành mới nhất</div>
+          <div class="text-slate-400">https://github.com/your-org/ketkhoa/releases/latest</div>
+          <div class="mt-2"># 2. Chạy trực tiếp (không cần cài đặt)</div>
+          <div>39Vault.exe</div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-slate-500 dark:text-slate-400 text-sm">
+        <p>39Vault — Made with ❤️ and AES-256-GCM.</p>
+        <p class="mt-1">Không gửi dữ liệu lên máy chủ · Không tracking · Mã nguồn mở</p>
+      </footer>
+    </div>
   </body>
 </html>
